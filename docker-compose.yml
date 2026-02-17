@@ -1,0 +1,18 @@
+version: '3.8'
+services:
+  backend:
+    build:
+      context: . # O diretório onde está o Dockerfile do backend
+      dockerfile: Dockerfile  # Nome do Dockerfile do backend
+    container_name: finanflow
+    ports:
+      - "9005:8080"  # Mapeia a porta 8080 do contêiner para a 8080 do host
+    environment:
+      DB_URL: jdbc:mysql://mysql8:3306/finanflow_prod?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=America/Sao_Paulo
+      DB_USER: root
+      DB_PASS: root
+    networks:
+      - rede_monteiro
+networks:
+  rede_monteiro:
+    external: true

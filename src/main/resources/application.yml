@@ -1,0 +1,41 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /
+# Url base problemas
+problemType:
+  url: http://localhost:8080
+
+spring:
+  application:
+    name: base
+  # Database config
+  datasource:
+    url: jdbc:h2:file:./data/base
+    username: root
+    password: root
+    # H2 config
+  h2:
+    console:
+      path: /h2-console
+    enabled: true
+  # JPA config
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  # Segurança config
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${SPRING_SECURITY_ISSUER_URI:http://192.168.100.138:8082/realms/Proffy}
+# Documentação config
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+# Comunicação API's
+feign:
+  client:
+    url:
+

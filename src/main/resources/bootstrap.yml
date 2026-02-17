@@ -1,0 +1,11 @@
+spring:
+  application:
+    name: base
+  config:
+    import: optional:configserver:${CONFIG_SERVER:http://192.168.100.138:9003}
+  profiles:
+    active: default
+  cloud:
+    config:
+      username: ${USER_NAME_CONFIG_SERVER:admin}
+      password: ${PASSWORD_CONFIG_SERVER:admin}
